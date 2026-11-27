@@ -7,8 +7,6 @@
  */
 
 const PLACEHOLDER_CHANNEL = "https://whatsapp.com/channel/REPLACE_WITH_CHANNEL_ID";
-const PLACEHOLDER_GITHUB_RELEASES =
-  "https://github.com/REPLACE_WITH_ORGANISATION/REPLACE_WITH_REPOSITORY/releases/latest";
 
 export const config = {
   /** WhatsApp Channel — one-way product updates broadcast */
@@ -22,9 +20,9 @@ export const config = {
   whatsappDemoMessage:
     "Hi AkiliBiz team, I'd like to learn more about AkiliBiz and request a demo for my business.",
 
-  /** Latest AkiliBiz Desktop release, hosted on GitHub Releases */
-  githubReleasesUrl:
-    process.env.NEXT_PUBLIC_GITHUB_RELEASES_URL || PLACEHOLDER_GITHUB_RELEASES,
+  // AkiliBiz Desktop is distributed through the Microsoft Store and the Snap
+  // Store (NEXT_PUBLIC_MICROSOFT_STORE_URL, NEXT_PUBLIC_SNAP_STORE_URL); see
+  // lib/store-links.js. Share /download/windows and /download/linux.
 
   /** AkiliBiz Android listing */
   googlePlayUrl: process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL || "",

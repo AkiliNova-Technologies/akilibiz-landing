@@ -37,17 +37,17 @@ export const faqGroups: FAQGroup[] = [
       {
         question: "Which computers can run AkiliBiz?",
         answer:
-          "AkiliBiz Desktop is available for supported Windows, macOS, and Linux computers. Visit the Download page to choose the installer that matches your operating system.",
+          "AkiliBiz Desktop is available for Windows 10 and later through the Microsoft Store, and for Linux (such as Ubuntu) through the Snap Store. It is not yet available for Mac.",
       },
       {
         question: "How do I download AkiliBiz?",
         answer:
-          "Visit the AkiliBiz Download page, choose your operating system, select the appropriate installer, and follow the installation instructions provided for your platform.",
+          "Visit the AkiliBiz Download page and choose Get it from the Microsoft Store (Windows) or Get it from the Snap Store (Linux). AkiliBiz is distributed only through these stores.",
       },
       {
         question: "How do I install AkiliBiz?",
         answer:
-          "After downloading the correct installer, open it and follow the installation steps for your operating system. Additional installation guidance is available in the AkiliBiz documentation.",
+          "Select Install on the store page and the store installs AkiliBiz for you. Additional installation guidance is available in the AkiliBiz documentation.",
       },
       {
         question: "How do I get started after installing AkiliBiz?",
@@ -591,7 +591,7 @@ export const faqGroups: FAQGroup[] = [
       {
         question: "Does AkiliBiz receive software updates?",
         answer:
-          "Yes. AkiliBiz Desktop is designed to receive new releases containing improvements, fixes, security updates, and additional functionality.",
+          "Yes. New versions of AkiliBiz Desktop, with improvements, fixes and security updates, arrive automatically through the Microsoft Store or the Snap Store.",
       },
       {
         question: "How do I know when a new version is available?",

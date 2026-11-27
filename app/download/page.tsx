@@ -4,9 +4,10 @@ import Image from "next/image";
 import {
   Apple,
   Check,
-  ChevronDown,
-  Download,
   Monitor,
+  RefreshCw,
+  ShieldCheck,
+  Store,
   Terminal,
 } from "lucide-react";
 
@@ -14,24 +15,15 @@ import { MarketingWideContainer } from "@/components/marketing/container";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { getLatestAkiliBizDownloads } from "@/lib/akilibiz-downloads";
 import { detectDownloadPlatform } from "@/lib/download-platform";
+import { storeLinks } from "@/lib/store-links";
 
 export const metadata: Metadata = {
   title: "Download",
   description:
-    "Download AkiliBiz Desktop for dependable business operations, and explore the mobile apps coming soon.",
+    "Get AkiliBiz Desktop from the Microsoft Store for Windows or the Snap Store for Linux, with automatic updates. Mobile apps are coming soon.",
 };
 
-export const revalidate = 300;
 export const dynamic = "force-dynamic";
 
 const mobileApps = [
@@ -53,68 +45,38 @@ const mobileApps = [
   },
 ];
 
-type PlatformDownloadsProps = {
-  primaryHref?: string;
-  primaryLabel: string;
-  alternatives: { label: string; href: string }[];
-  chromeOs?: boolean;
+type StoreButtonProps = {
+  /** Stable AkiliBiz link that redirects to the store listing. */
+  href: string;
+  store: string;
+  available: boolean;
+  unavailableNote?: string;
 };
 
-function PlatformDownloads({
-  primaryHref,
-  primaryLabel,
-  alternatives,
-  chromeOs = false,
-}: PlatformDownloadsProps) {
-  if (chromeOs) {
+/** Installers are distributed only through the official stores. */
+function StoreButton({ href, store, available, unavailableNote }: StoreButtonProps) {
+  if (unavailableNote) {
     return (
       <p className="rounded-xl border border-amber-300/35 bg-amber-100/10 px-4 py-3 text-sm leading-6 text-amber-50">
-        Windows installers are unavailable for Chrome OS.
+        {unavailableNote}
       </p>
     );
   }
-  if (!primaryHref) {
+  if (!available) {
     return (
       <Button variant="secondary" className="w-full" disabled>
-        Installer coming soon
+        <Store aria-hidden="true" />
+        Coming soon to the {store}
       </Button>
     );
   }
-
   return (
-    <div>
-      <Button asChild variant="secondary" className="w-full">
-        <a href={primaryHref} target="_blank" rel="noreferrer">
-          <Download aria-hidden="true" />
-          {primaryLabel}
-        </a>
-      </Button>
-
-      {alternatives.length > 0 && (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild className="">
-            <Button variant="ghost" className="mt-2 w-full text-ink-400 hover:bg-transparent hover:border hover:border-ink-100 hover:text-ink-500">
-              Other installers
-              <ChevronDown aria-hidden="true" />
-            </Button>
-          </DropdownMenuTrigger>
-
-          <DropdownMenuContent align="center" className="w-full sm:w-auto">
-            <DropdownMenuLabel>Other installers</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-
-            {alternatives.map(({ label, href }) => (
-              <DropdownMenuItem key={href} asChild>
-                <a href={href} target="_blank" rel="noreferrer">
-                  <Download aria-hidden="true" />
-                  {label}
-                </a>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )}
-    </div>
+    <Button asChild variant="secondary" className="w-full">
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        <Store aria-hidden="true" />
+        Get it from the {store}
+      </a>
+    </Button>
   );
 }
 
@@ -125,11 +87,13 @@ export default async function DownloadPage() {
     clientPlatform: requestHeaders.get("sec-ch-ua-platform") ?? "",
   });
   const chromeOs = platform === "chrome-os";
-  const downloads = await getLatestAkiliBizDownloads();
-
-  const releaseStatus = downloads
-    ? `${downloads.version} available`
-    : "Coming soon";
+  const stores = storeLinks();
+  const status = (available: boolean) =>
+    available ? (
+      <Badge variant="available">Available</Badge>
+    ) : (
+      <Badge variant="soon">Coming soon</Badge>
+    );
 
   return (
     <main className="overflow-x-clip bg-surface-warm text-ink-900">
@@ -164,7 +128,7 @@ export default async function DownloadPage() {
         <MarketingWideContainer>
           <SectionHeading
             title="A dependable desk for the work behind every sale."
-            description="Download the desktop application for the daily operations that keep your business moving."
+            description="Install the desktop application from your computer's app store. The store keeps AkiliBiz up to date automatically."
           />
 
           {chromeOs && (
@@ -173,7 +137,7 @@ export default async function DownloadPage() {
               className="mt-8 rounded-2xl border border-amber-300/50 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-950 shadow-sm"
             >
               <strong className="font-semibold">Chrome OS detected.</strong>{" "}
-              AkiliBiz Desktop does not currently provide a native Chrome OS installer. Windows .exe and .msi installers will not run directly on a Chromebook.
+              AkiliBiz Desktop does not currently provide a native Chrome OS app. The Microsoft Store version will not run on a Chromebook.
             </div>
           )}
 
@@ -190,7 +154,7 @@ export default async function DownloadPage() {
                       AkiliBiz Desktop
                     </h2>
 
-                    <Badge variant="available">{releaseStatus}</Badge>
+                    {status(Boolean(stores.windows))}
                   </div>
 
                   <p className="mt-3 max-w-xl text-sm leading-6 text-white/70 sm:text-base">
@@ -212,6 +176,7 @@ export default async function DownloadPage() {
                     "Windows 10 or later (64-bit)",
                     "4 GB RAM or more",
                     "Internet for updates and optional cloud services",
+                    "Updates installed automatically by the Microsoft Store",
                   ].map((requirement) => (
                     <li key={requirement} className="flex gap-2">
                       <Check
@@ -225,19 +190,14 @@ export default async function DownloadPage() {
               </div>
 
               <div className="mt-8">
-                <PlatformDownloads
-                  primaryHref={downloads?.windowsExe}
-                  primaryLabel="Download .exe setup"
-                  chromeOs={chromeOs}
-                  alternatives={
-                    downloads?.windowsMsi
-                      ? [
-                          {
-                            label: "Download .msi installer",
-                            href: downloads.windowsMsi,
-                          },
-                        ]
-                      : []
+                <StoreButton
+                  href="/download/windows"
+                  store="Microsoft Store"
+                  available={Boolean(stores.windows)}
+                  unavailableNote={
+                    chromeOs
+                      ? "The Microsoft Store version is unavailable for Chrome OS."
+                      : undefined
                   }
                 />
               </div>
@@ -250,7 +210,7 @@ export default async function DownloadPage() {
                     <Terminal className="h-5 w-5" aria-hidden="true" />
                   </span>
 
-                  <Badge variant="available">{releaseStatus}</Badge>
+                  {status(Boolean(stores.linux))}
                 </div>
 
                 <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink-900">
@@ -260,32 +220,23 @@ export default async function DownloadPage() {
                 <p className="mt-2 text-sm leading-6 text-ink-500">
                   {chromeOs
                     ? "Advanced/experimental on Chrome OS. This configuration is not verified or officially supported."
-                    : "For common desktop distributions."}
+                    : "For Ubuntu and other distributions that support snaps. Updates install automatically."}
                 </p>
 
                 <div className="mt-6">
-                  <PlatformDownloads
-                    primaryHref={downloads?.linuxAppImage}
-                    primaryLabel="Download .AppImage"
-                    alternatives={[
-                      ...(downloads?.linuxDeb
-                        ? [
-                            {
-                              label: "Download .deb (Ubuntu / Debian)",
-                              href: downloads.linuxDeb,
-                            },
-                          ]
-                        : []),
-                      ...(downloads?.linuxRpm
-                        ? [
-                            {
-                              label: "Download .rpm (Fedora / RHEL)",
-                              href: downloads.linuxRpm,
-                            },
-                          ]
-                        : []),
-                    ]}
+                  <StoreButton
+                    href="/download/linux"
+                    store="Snap Store"
+                    available={Boolean(stores.linux)}
                   />
+                  {stores.snapName && (
+                    <p className="mt-3 text-xs leading-5 text-ink-500">
+                      Or in a terminal:{" "}
+                      <code className="rounded bg-ink-50 px-1.5 py-0.5 font-mono text-ink-700">
+                        sudo snap install {stores.snapName}
+                      </code>
+                    </p>
+                  )}
                 </div>
               </article>
 
@@ -295,7 +246,7 @@ export default async function DownloadPage() {
                     <Apple className="h-5 w-5" aria-hidden="true" />
                   </span>
 
-                  <Badge variant="available">{releaseStatus}</Badge>
+                  <Badge variant="soon">Not yet available</Badge>
                 </div>
 
                 <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink-900">
@@ -303,20 +254,33 @@ export default async function DownloadPage() {
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-ink-500">
-                  For Apple silicon Macs.
+                  AkiliBiz Desktop is not available for Mac yet. Follow our
+                  updates to hear when it arrives.
                 </p>
 
                 <div className="mt-6">
-                  <PlatformDownloads
-                    primaryHref={downloads?.macosDmg}
-                    primaryLabel="Download .dmg"
-                    alternatives={[]}
-                  />
+                  <Button variant="secondary" className="w-full" disabled>
+                    <Apple aria-hidden="true" />
+                    Mac version coming later
+                  </Button>
                 </div>
               </article>
             </div>
           </div>
 
+          <ul className="mt-8 grid gap-3 text-sm leading-6 text-ink-500 sm:grid-cols-2">
+            <li className="flex gap-2">
+              <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+              AkiliBiz is distributed only through the Microsoft Store and the
+              Snap Store. Install it from these stores, not from files shared
+              elsewhere.
+            </li>
+            <li className="flex gap-2">
+              <RefreshCw className="mt-1 h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+              New versions arrive through the store automatically, with your
+              business records kept on your computer.
+            </li>
+          </ul>
         </MarketingWideContainer>
       </section>
 

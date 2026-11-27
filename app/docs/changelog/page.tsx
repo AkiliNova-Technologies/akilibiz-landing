@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Check,
-  ExternalLink,
   Shield,
   AlertTriangle,
 } from "lucide-react";
@@ -103,17 +102,7 @@ function ReleaseSection({ release }: { release: ChangelogRelease }) {
           </div>
         </div>
 
-        {release.releaseUrl ? (
-          <a
-            href={release.releaseUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-400 transition-colors hover:text-ink-700"
-          >
-            View on GitHub
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
-        ) : null}
+        {/* Release notes only: installers come from the app stores, not GitHub. */}
       </div>
 
       {release.summary ? (

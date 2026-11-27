@@ -77,23 +77,23 @@ export const docsGuides: DocsGuide[] = [
     navLabel: "Install",
     title: "Install AkiliBiz Desktop",
     summary:
-      "Download and install AkiliBiz Desktop on the computer your business will use for daily operations.",
+      "Install AkiliBiz Desktop from the Microsoft Store (Windows) or the Snap Store (Linux) on the computer your business will use for daily operations.",
     purpose:
       "Prepare a reliable primary workspace for recording sales, stock, customers, suppliers, finances, and other business activity.",
 
     prerequisites: [
-      "A supported Windows, macOS, or Linux computer.",
+      "A Windows 10 or later computer, or a Linux computer that supports snaps (such as Ubuntu). AkiliBiz Desktop is not yet available for Mac.",
       "Enough storage space for AkiliBiz and future business records.",
-      "Internet access for downloading the installer.",
+      "Internet access for installing from the store.",
       "Permission to install applications on the computer.",
     ],
 
     steps: [
       "Open the AkiliBiz Download page.",
-      "Choose the installer that matches your operating system.",
-      "Download the installer to your computer.",
-      "Open the downloaded file.",
-      "Follow the installation instructions shown by your operating system.",
+      "Open the AkiliBiz Download page and choose Windows or Linux.",
+      "Select Get it from the Microsoft Store or Get it from the Snap Store.",
+      "On the store page, select Install. On Linux you can instead run the sudo snap install command shown on the Download page.",
+      "Wait for the store to finish installing AkiliBiz.",
       "When installation finishes, open AkiliBiz Desktop.",
       "Complete the initial application setup when prompted.",
       "Confirm that AkiliBiz opens correctly before beginning business setup.",
@@ -104,14 +104,14 @@ export const docsGuides: DocsGuide[] = [
 
     troubleshooting: [
       {
-        problem: "The installer does not open.",
+        problem: "The store page does not open or will not install.",
         solution:
-          "Confirm that you downloaded the correct installer for your operating system and that your user account has permission to install applications.",
+          "Confirm that you chose the store for your operating system (Microsoft Store for Windows, Snap Store for Linux) and that your user account has permission to install applications.",
       },
       {
         problem: "The operating system displays a security warning.",
         solution:
-          "Confirm that the installer was downloaded from the official AkiliBiz website before continuing.",
+          "Install AkiliBiz only from the Microsoft Store or the Snap Store, using the links on the official AkiliBiz website. Do not run AkiliBiz installer files shared elsewhere.",
       },
     ],
 
@@ -972,11 +972,11 @@ export const docsGuides: DocsGuide[] = [
       "Keep your installation compatible with the latest supported business workflows and reliability improvements.",
 
     steps: [
-      "Check the official AkiliBiz website or application update information for available releases.",
+      "AkiliBiz updates arrive automatically through the Microsoft Store or the Snap Store.",
       "Read important release information before updating.",
       "Create a backup before major application upgrades.",
-      "Download updates only from official AkiliBiz distribution channels.",
-      "Install the update.",
+      "To update right away, open the store and check for updates (Microsoft Store: Library → Get updates; Linux: sudo snap refresh).",
+      "Let the store finish installing the update.",
       "Open AkiliBiz after updating.",
       "Confirm that your business information and commonly used workflows are available.",
     ],
